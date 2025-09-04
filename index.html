@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Harga SEMOT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .price-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #4facfe;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: "📋";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .price-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        
+        .item-desc {
+            color: #6c757d;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .item-price {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 1.2em;
+            white-space: nowrap;
+            background: #fff5f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #e74c3c;
+        }
+        
+        .pending-price {
+            color: #f39c12;
+            background: #fef9e7;
+            border-color: #f39c12;
+        }
+        
+        .combo-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .combo-section .section-title {
+            color: white;
+        }
+        
+        .combo-section .section-title::before {
+            content: "🎁";
+        }
+        
+        .combo-section .price-item {
+            border-bottom-color: rgba(255,255,255,0.2);
+        }
+        
+        .combo-section .item-name {
+            color: white;
+        }
+        
+        .combo-section .item-desc {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .combo-section .item-price {
+            background: rgba(255,255,255,0.2);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+        
+        /* Shopee Button Styles */
+        .shopee-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ee4d2d 0%, #ff6b35 100%);
+            color: white !important;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(238, 77, 45, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .shopee-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(238, 77, 45, 0.4);
+            text-decoration: none;
+            color: white !important;
+        }
+        
+        .shopee-button:active {
+            transform: translateY(0);
+        }
+        
+        /* Special button for combo section */
+        .combo-section .shopee-button {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #2c3e50 !important;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .combo-section .shopee-button:hover {
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            color: #2c3e50 !important;
+        }
+        
+        .note {
+            background: #e8f5e8;
+            border: 1px solid #28a745;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .note-icon {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .warning-text {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        .info-text {
+            color: #f39c12;
+            font-weight: 500;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .price-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .price-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-price {
+                margin-top: 10px;
+            }
+            
+            .shopee-button {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DAFTAR HARGA SEMOT</h1>
+        </div>
+        
+        <div class="content">
+            <div class="price-grid">
+                <!-- Individual Items -->
+                <div class="price-section">
+                    <div class="section-title">Item Individual</div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">T-Shirt Full Set</div>
+                            <div class="item-desc">
+                                Full Set (Baju + Topi + Bendera) - Order Terpisah<br>
+                                <div class="warning-text">⚠️ Harga Sementara, Harga bisa berubah saat desain baju sudah keluar</div>
+                                <div class="info-text">📦 Kalau order di Shopee, baju tidak bisa digabung checkout dengan produk lain. Baju 1 resi sendiri.</div>
+                                <a href="https://s.shopee.co.id/LdVGIfnwQ" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price pending-price">TBD</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">Paper Mop</div>
+                            <div class="item-desc">
+                                Paper Mop yang Sudah Sesuai Juklak SEMOT<br>
+                                <a href="https://s.shopee.co.id/gGLeueXGW" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 72,000</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">KTM Only</div>
+                            <div class="item-desc">
+                                Hanya Kartu KTM Saja<br>
+                                <a href="https://s.shopee.co.id/10tC3WdGac" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 25,000</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">KTM Full Set</div>
+                            <div class="item-desc">
+                                Kartu KTM + Casing + Lanyard UBSI Digital Print<br>
+                                <a href="https://s.shopee.co.id/10tC3WdGac" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 45,000</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">Lanyard Only</div>
+                            <div class="item-desc">
+                                Lanyard UBSI Digital Print<br>
+                                <a href="https://s.shopee.co.id/9KYJykQsS" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 25,000</div>
+                    </div>
+                </div>
+                
+                <!-- Name Tag Options -->
+                <div class="price-section">
+                    <div class="section-title">Pilihan Name Tag</div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">Name Tag A</div>
+                            <div class="item-desc">
+                                Casing B4 + Name Tag (Print Nama & Foto) + Lanyard UBSI Digital Print<br>
+                                <a href="https://s.shopee.co.id/6KuiPYu4FH" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 38,000</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">Name Tag B</div>
+                            <div class="item-desc">
+                                Casing B4 + Name Tag (Print Nama & Foto) + Tali Biasa<br>
+                                <a href="https://s.shopee.co.id/6KuiPYu4FH" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 28,000</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <div class="item-info">
+                            <div class="item-name">Name Tag C</div>
+                            <div class="item-desc">
+                                Casing B4 + Name Tag (Print Blanko) + Tali Biasa<br>
+                                <a href="https://s.shopee.co.id/6KuiPYu4FH" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                            </div>
+                        </div>
+                        <div class="item-price">Rp 18,000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Combo Packages -->
+            <div class="price-section combo-section">
+                <div class="section-title">Paket Combo SEMOT</div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div>
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 1</div>
+                                <div class="item-desc">
+                                    Paper Mop + Name Tag A<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 100,000</div>
+                        </div>
+                        
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 2</div>
+                                <div class="item-desc">
+                                    Paper Mop + Name Tag B<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 90,000</div>
+                        </div>
+                        
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 3</div>
+                                <div class="item-desc">
+                                    Paper Mop + Name Tag C<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 80,000</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 4</div>
+                                <div class="item-desc">
+                                    SEMOT 1 + KTM Only<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 125,000</div>
+                        </div>
+                        
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 5</div>
+                                <div class="item-desc">
+                                    SEMOT 1 + KTM Full Set<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 145,000</div>
+                        </div>
+                        
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 6</div>
+                                <div class="item-desc">
+                                    SEMOT 2 + KTM Only<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 115,000</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 7</div>
+                                <div class="item-desc">
+                                    SEMOT 2 + KTM Full Set<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 135,000</div>
+                        </div>
+                        
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 8</div>
+                                <div class="item-desc">
+                                    SEMOT 3 + KTM Only<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 105,000</div>
+                        </div>
+                        
+                        <div class="price-item">
+                            <div class="item-info">
+                                <div class="item-name">SEMOT 9</div>
+                                <div class="item-desc">
+                                    SEMOT 3 + KTM Full Set<br>
+                                    <a href="https://s.shopee.co.id/9pUaZfOyRR" target="_blank" class="shopee-button">🛒 Beli di Shopee</a>
+                                </div>
+                            </div>
+                            <div class="item-price">Rp 125,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="note">
+                <div class="note-icon">💡</div>
+                <div style="text-align: left; margin-top: 10px;">
+                    <strong>Perbedaan Name Tag:</strong><br>
+                    • <strong>Name Tag A:</strong> Print nama & foto + Lanyard UBSI Digital Print (paling premium)<br>
+                    • <strong>Name Tag B:</strong> Print nama & foto + Tali biasa (standard)<br>
+                    • <strong>Name Tag C:</strong> Blanko kosong + Tali biasa (hemat, isi nama sendiri)<br><br>
+                    
+                    <strong>Keuntungan SEMOT 5:</strong> Dapat 2 buah Lanyard UBSI Digital Print!<br><br>
+                    
+                    <strong>Rekomendasi:</strong><br>
+                    ✨ <strong>Paling Hemat:</strong> SEMOT 3 atau SEMOT 8<br>
+                    ✨ <strong>Paling Lengkap:</strong> SEMOT 5 (bonus 2 lanyard)<br>
+                    ✨ <strong>Most Recommended:</strong> SEMOT 7 - Dapat semua produk! (1 Lanyard UBSI + 1 Tali Biasa + Casing + KTM)<br>
+                    ✨ <strong>Standard Terbaik:</strong> SEMOT 2
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
